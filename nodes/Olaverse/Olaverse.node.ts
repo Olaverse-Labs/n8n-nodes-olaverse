@@ -264,7 +264,7 @@ export class Olaverse implements INodeType {
 				type: 'number',
 				typeOptions: { minValue: 1, maxValue: 100 },
 				default: 3,
-				description: 'Spread over the passage, at most 5 per 2,000 characters. In the passage’s own language this is a maximum; across languages you get exactly this many.',
+				description: 'A maximum, spread over the passage (at most 5 per 2,000 characters); a passage that supports fewer gives fewer.',
 				displayOptions: { show: { resource: ['text'], operation: ['generateQuestions'], autoCount: [false] } },
 			},
 			{
