@@ -12,7 +12,7 @@ import { NodeApiError, NodeConnectionTypes, NodeOperationError, sleep } from 'n8
 // Programmatic rather than declarative: extraction can read an image from a previous node's binary data, and a long
 // document becomes an asynchronous job that this node creates and then polls until it's done.
 
-const PLAIN_LIMIT = 60_000; // characters /v1/extract takes in one call; longer text runs as a job
+const PLAIN_LIMIT = 120_000; // characters /v1/extract takes in one call; longer text runs as a job
 const IMAGE_TYPES = ['image/jpeg', 'image/png'];
 
 const DIACRITIC_LANGUAGES = [
@@ -151,7 +151,7 @@ export class Olaverse implements INodeType {
 				required: true,
 				default: '',
 				description:
-					'The document as text. Over 60,000 characters it runs as a long-document job: split, extracted in parallel and merged.',
+					'The document as text. Over 120,000 characters it runs as a long-document job: split, extracted in parallel and merged.',
 				displayOptions: { show: { resource: ['document'], operation: ['extract'], input: ['text'] } },
 			},
 			{
@@ -262,9 +262,9 @@ export class Olaverse implements INodeType {
 				displayName: 'Number of Questions',
 				name: 'n',
 				type: 'number',
-				typeOptions: { minValue: 1, maxValue: 5 },
+				typeOptions: { minValue: 1, maxValue: 100 },
 				default: 3,
-				description: 'In the passage’s own language this is a maximum; across languages you get exactly this many',
+				description: 'Spread over the passage, at most 5 per 2,000 characters. In the passage’s own language this is a maximum; across languages you get exactly this many',
 				displayOptions: { show: { resource: ['text'], operation: ['generateQuestions'], autoCount: [false] } },
 			},
 			{

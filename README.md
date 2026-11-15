@@ -24,7 +24,7 @@ then add an **Olaverse API** credential in n8n with that key. Testing the creden
 
 - **Extract:** turn a document into JSON shaped like your template, with a calibrated confidence (0–1) for every
   field. The document can be **text**, or a **JPEG/PNG image** from a previous node's binary data (an email
-  attachment, an uploaded photo or a scan). Text over 60,000 characters runs as a long-document job: split,
+  attachment, an uploaded photo or a scan). Text over 120,000 characters runs as a long-document job: split,
   extracted in parallel and merged. For a PDF, extract its text first (for example with n8n's *Extract from File*
   node) and pass it as text.
 
