@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-olaverse",
-  "version": "0.2.2",
-  "description": "n8n node for Olaverse: document extraction with calibrated confidence, decisions, language ID in 608 languages, diacritics and question generation in 324 languages",
+  "version": "0.2.3",
+  "description": "n8n node for Olaverse: document extraction with calibrated confidence, decisions, language ID in 608 languages, diacritics, text to speech in 30 languages, and questions, exams and quizzes",
   "license": "MIT",
   "homepage": "https://docs.olaverselab.com",
   "keywords": [
@@ -12,6 +12,7 @@
     "receipts",
     "invoices",
     "language-detection",
+    "text-to-speech",
     "african-languages"
   ],
   "author": {

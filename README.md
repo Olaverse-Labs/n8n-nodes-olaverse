@@ -1,8 +1,8 @@
 # n8n-nodes-olaverse
 
 An [n8n](https://n8n.io) community node for [Olaverse Lab](https://www.olaverselab.com): document extraction with
-calibrated confidence, decisions, language identification in 608 languages, diacritic restoration and question
-generation in 324 languages: multilingual, including the languages other tools skip.
+calibrated confidence, decisions, language identification in 608 languages, diacritic restoration, text to
+speech, and questions, exams and quizzes: multilingual, including the languages other tools skip.
 
 Turn receipts, invoices, mobile-money messages and forms into structured fields in your workflows (from an email
 attachment straight into a spreadsheet), triage support messages, and route text by language.
@@ -35,10 +35,25 @@ then add an **Olaverse API** credential in n8n with that key. Testing the creden
 
 - **Decide:** answer typed questions about a message or record (`noul` yes/no, `choice`, `score`) with a calibrated
   probability for every answer. 19 languages, including English, Pidgin, Hausa, Yorùbá, Igbo, Swahili and Arabic.
-- **Detect Language:** the language of a text among 608, accurate on very short text.
+- **Detect Language:** the language of a text among 608, accurate on very short text. *Label Mixed Languages* also
+  gives the language of every run of words (beta).
 - **Restore Diacritics:** tone marks, accents and Arabic vowel marks back in Yorùbá, Igbo, Hausa, Arabic and 7 more.
 - **Generate Questions:** the questions a passage answers, in 324 languages, in its own language or another (Question
-  Language); a set number from 1 to 5, or let the model decide how many.
+  Language); a set number from 1 to 100, or let the model decide how many.
+
+**Speech**
+
+- **Generate:** read a text aloud in 30 languages and 94 voices, or in a voice saved to your Olaverse account (beta).
+  The audio is an MP3 or WAV file in the item's binary data, ready for an email, Telegram, WhatsApp or storage node.
+
+**Teaching**
+
+- **Generate Exam Questions:** practice items from teaching material (multiple choice, true or false, fill the gap,
+  short answer or open questions), with answers and explanations.
+- **Generate Quiz:** a starter or exit quiz for a lesson, in the mix of question types you ask for.
+- **Coach Writing:** questions that help a student improve their own story, without writing any of it.
+
+Read exam and quiz items through before students see them.
 
 ## Example workflows
 
